@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¡Feliz Año Nuevo 2027!</title>
+  <title>¡Feliz Año Nuevo Daniela Reina!</title>
   <style>
     * {
       box-sizing: border-box;
@@ -45,7 +45,7 @@
       100% { opacity: 0.95; transform: scale(1.2); }
     }
 
-    /* Lienzo de fuegos artificiales y confeti dorado */
+    /* Lienzo de fuegos artificiales */
     canvas#fuegos {
       position: absolute;
       inset: 0;
@@ -55,25 +55,25 @@
       pointer-events: none;
     }
 
-    /* Encabezado con el año 2027 */
+    /* Encabezado con el nombre y el año 2027 */
     .encabezado {
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 2rem 1rem 0;
+      padding: 1.8rem 1rem 0;
       max-width: 95%;
     }
 
     .subtitulo-superior {
-      font-size: clamp(0.95rem, 3.5vw, 1.25rem);
+      font-size: clamp(0.9rem, 3.3vw, 1.15rem);
       letter-spacing: 3px;
       text-transform: uppercase;
       color: #e2e8f0;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .titulo-principal {
-      font-size: clamp(2rem, 7.5vw, 3.4rem);
+      font-size: clamp(1.85rem, 6.8vw, 3rem);
       font-weight: 800;
       background: linear-gradient(90deg, #ffd166, #fff3b0, #ff9f1c, #ffd166);
       background-size: 200% auto;
@@ -84,42 +84,41 @@
       line-height: 1.15;
     }
 
+    .nombre-destacado {
+      font-size: clamp(1.75rem, 6.5vw, 2.8rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(255, 209, 102, 0.6);
+      margin-top: 0.25rem;
+    }
+
     .anio-grande {
-      font-size: clamp(3.8rem, 15vw, 6.2rem);
+      font-size: clamp(3.6rem, 14vw, 5.8rem);
       font-weight: 900;
       letter-spacing: 4px;
       background: linear-gradient(180deg, #ffffff 10%, #ffd166 55%, #f77f00 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 6px 24px rgba(255, 209, 102, 0.55));
-      margin-top: 0.2rem;
+      margin-top: 0.1rem;
     }
 
     @keyframes brilloOro {
       to { background-position: 200% center; }
     }
 
-    /* Escena central: Gatito celebrando + Copas de brindis */
+    /* Escena central: Gatito celebrando */
     .escena-central {
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 1.2rem;
       padding: 0 1rem;
     }
 
-    .personajes-fila {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 18px;
-    }
-
-    /* Gatito de fiesta */
     .gatito-fiesta {
-      width: clamp(92px, 24vw, 118px);
+      width: clamp(98px, 26vw, 125px);
       cursor: pointer;
       position: relative;
       animation: saltoFestivo 1.8s infinite ease-in-out;
@@ -156,21 +155,7 @@
       transform: translateX(-50%) scale(1);
     }
 
-    /* Copas haciendo brindis */
-    .copas-brindis {
-      font-size: clamp(2.8rem, 8vw, 3.8rem);
-      cursor: pointer;
-      display: inline-block;
-      animation: brindar 2.2s infinite ease-in-out;
-      filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.5));
-    }
-
-    @keyframes brindar {
-      0%, 100% { transform: rotate(-6deg) scale(1); }
-      50% { transform: rotate(8deg) scale(1.1); }
-    }
-
-    /* Botones de interacción */
+    /* Controles inferiores */
     .controles {
       position: relative;
       z-index: 2;
@@ -181,20 +166,13 @@
       padding-bottom: 2.2rem;
     }
 
-    .botones-fila {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
     .btn-dorado {
       background: linear-gradient(135deg, #ffd166 0%, #f77f00 100%);
       color: #090814;
       border: none;
-      padding: 0.75rem 1.4rem;
+      padding: 0.8rem 1.6rem;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 18px rgba(255, 209, 102, 0.4);
@@ -204,24 +182,6 @@
     .btn-dorado:hover {
       transform: scale(1.05);
       box-shadow: 0 6px 24px rgba(255, 209, 102, 0.65);
-    }
-
-    .btn-secundario {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffd166;
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      padding: 0.75rem 1.3rem;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      backdrop-filter: blur(4px);
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn-secundario:hover {
-      background: rgba(255, 255, 255, 0.2);
-      transform: scale(1.04);
     }
 
     .indicacion {
@@ -289,77 +249,70 @@
   <header class="encabezado">
     <p class="subtitulo-superior">✨ Mis mejores deseos para ti ✨</p>
     <h1 class="titulo-principal">¡Feliz Año Nuevo!</h1>
+    <h2 class="nombre-destacado">Daniela Reina</h2>
     <div class="anio-grande">2027</div>
   </header>
 
   <main class="escena-central">
-    <div class="personajes-fila">
-      <!-- Gatito celebrando el año nuevo -->
-      <div class="gatito-fiesta" id="gatito" title="Tócame">
-        <span class="globo-michi">¡Feliz 2027! 🥂🐾</span>
-        <svg viewBox="0 0 120 130" width="100%" height="100%">
-          <!-- Cola -->
-          <path d="M 28 105 Q 8 92 16 74" fill="none" stroke="#8c8279" stroke-width="8" stroke-linecap="round"/>
-          <!-- Cuerpo blanco -->
-          <ellipse cx="60" cy="96" rx="30" ry="26" fill="#f8fafc"/>
-          <!-- Mancha gris pardo -->
-          <ellipse cx="44" cy="94" rx="14" ry="16" fill="#9c9186" transform="rotate(-15 44 94)"/>
-          <!-- Corbatín dorado elegante -->
-          <polygon points="48,79 60,84 48,89" fill="#ffd166"/>
-          <polygon points="72,79 60,84 72,89" fill="#ffd166"/>
-          <circle cx="60" cy="84" r="3" fill="#f77f00"/>
-          <!-- Patitas -->
-          <ellipse cx="47" cy="118" rx="9" ry="6" fill="#ffffff"/>
-          <ellipse cx="73" cy="118" rx="9" ry="6" fill="#ffffff"/>
-          <!-- Orejas -->
-          <polygon points="32,52 28,24 52,40" fill="#8c8279"/>
-          <polygon points="88,52 92,24 68,40" fill="#8c8279"/>
-          <polygon points="35,48 32,30 48,41" fill="#f4acb7"/>
-          <polygon points="85,48 88,30 72,41" fill="#f4acb7"/>
-          <!-- Cabeza -->
-          <ellipse cx="60" cy="58" rx="32" ry="26" fill="#8c8279"/>
-          <line x1="53" y1="36" x2="53" y2="44" stroke="#524b45" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="60" y1="35" x2="60" y2="45" stroke="#524b45" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="67" y1="36" x2="67" y2="44" stroke="#524b45" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Hocico blanco -->
-          <path d="M 30 62 Q 46 58 60 49 Q 74 58 90 62 Q 86 83 60 84 Q 34 83 30 62 Z" fill="#f8fafc"/>
-          <!-- Gorrito dorado de año nuevo -->
-          <polygon points="48,34 60,5 72,34" fill="#ffd166"/>
-          <circle cx="60" cy="4" r="4.5" fill="#ffffff"/>
-          <!-- Ojos -->
-          <circle cx="48" cy="56" r="4.5" fill="#1e243b"/>
-          <circle cx="72" cy="56" r="4.5" fill="#1e243b"/>
-          <circle cx="49.5" cy="54.5" r="1.5" fill="#ffffff"/>
-          <circle cx="73.5" cy="54.5" r="1.5" fill="#ffffff"/>
-          <!-- Mejillas y sonrisa -->
-          <ellipse cx="41" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity="0.55"/>
-          <ellipse cx="79" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity="0.55"/>
-          <polygon points="57,63 63,63 60,67" fill="#ff8fa3"/>
-          <path d="M 54 69 Q 57 73 60 68 Q 63 73 66 69" fill="none" stroke="#1e243b" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-
-      <!-- Copas de brindis interactivas -->
-      <div class="copas-brindis" id="copas" title="¡Salud!">🥂</div>
+    <!-- Gatito celebrando el año nuevo -->
+    <div class="gatito-fiesta" id="gatito" title="Tócame">
+      <span class="globo-michi">¡Feliz 2027 mami! ✨🐾</span>
+      <svg viewBox="0 0 120 130" width="100%" height="100%">
+        <!-- Cola -->
+        <path d="M 28 105 Q 8 92 16 74" fill="none" stroke="#8c8279" stroke-width="8" stroke-linecap="round"/>
+        <!-- Cuerpo blanco -->
+        <ellipse cx="60" cy="96" rx="30" ry="26" fill="#f8fafc"/>
+        <!-- Mancha gris pardo -->
+        <ellipse cx="44" cy="94" rx="14" ry="16" fill="#9c9186" transform="rotate(-15 44 94)"/>
+        <!-- Corbatín dorado elegante -->
+        <polygon points="48,79 60,84 48,89" fill="#ffd166"/>
+        <polygon points="72,79 60,84 72,89" fill="#ffd166"/>
+        <circle cx="60" cy="84" r="3" fill="#f77f00"/>
+        <!-- Patitas -->
+        <ellipse cx="47" cy="118" rx="9" ry="6" fill="#ffffff"/>
+        <ellipse cx="73" cy="118" rx="9" ry="6" fill="#ffffff"/>
+        <!-- Orejas -->
+        <polygon points="32,52 28,24 52,40" fill="#8c8279"/>
+        <polygon points="88,52 92,24 68,40" fill="#8c8279"/>
+        <polygon points="35,48 32,30 48,41" fill="#f4acb7"/>
+        <polygon points="85,48 88,30 72,41" fill="#f4acb7"/>
+        <!-- Cabeza -->
+        <ellipse cx="60" cy="58" rx="32" ry="26" fill="#8c8279"/>
+        <line x1="53" y1="36" x2="53" y2="44" stroke="#524b45" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="60" y1="35" x2="60" y2="45" stroke="#524b45" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="67" y1="36" x2="67" y2="44" stroke="#524b45" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Hocico blanco -->
+        <path d="M 30 62 Q 46 58 60 49 Q 74 58 90 62 Q 86 83 60 84 Q 34 83 30 62 Z" fill="#f8fafc"/>
+        <!-- Gorrito dorado de año nuevo -->
+        <polygon points="48,34 60,5 72,34" fill="#ffd166"/>
+        <circle cx="60" cy="4" r="4.5" fill="#ffffff"/>
+        <!-- Ojos -->
+        <circle cx="48" cy="56" r="4.5" fill="#1e243b"/>
+        <circle cx="72" cy="56" r="4.5" fill="#1e243b"/>
+        <circle cx="49.5" cy="54.5" r="1.5" fill="#ffffff"/>
+        <circle cx="73.5" cy="54.5" r="1.5" fill="#ffffff"/>
+        <!-- Mejillas y sonrisa -->
+        <ellipse cx="41" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity="0.55"/>
+        <ellipse cx="79" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity="0.55"/>
+        <polygon points="57,63 63,63 60,67" fill="#ff8fa3"/>
+        <path d="M 54 69 Q 57 73 60 68 Q 63 73 66 69" fill="none" stroke="#1e243b" stroke-width="2" stroke-linecap="round"/>
+      </svg>
     </div>
   </main>
 
   <footer class="controles">
-    <div class="botones-fila">
-      <button class="btn-dorado" id="btnBrindis">🥂 ¡Hacer brindis!</button>
-      <button class="btn-secundario" id="btnMensaje">✉️ Leer deseos</button>
-    </div>
-    <p class="indicacion">Toca el cielo para lanzar más fuegos artificiales</p>
+    <button class="btn-dorado" id="btnMensaje">✉️ Leer deseos para Daniela</button>
+    <p class="indicacion">Toca al michi o el cielo para lanzar más fuegos artificiales</p>
   </footer>
 
   <!-- Modal con dedicatoria de Año Nuevo -->
   <div class="modal-fondo" id="modal">
     <div class="caja-deseos">
-      <h2>¡Por un gran 2027! 🥂✨</h2>
+      <h2>¡Por un gran 2027, Daniela Reina! ✨</h2>
       <p>
         Que este nuevo año traiga salud, metas cumplidas, mucha tranquilidad y momentos llenos de alegría. ¡Gracias por compartir otro año más, lo mejor apenas comienza!
       </p>
-      <button class="btn-dorado" id="btnCerrar">¡Salud por el 2027!</button>
+      <button class="btn-dorado" id="btnCerrar">¡Feliz 2027!</button>
     </div>
   </div>
 
@@ -502,8 +455,8 @@
       }
     }
 
-    // Ráfaga de celebración (¡Hacer brindis!)
-    function lanzarRafagaBrindis() {
+    // Ráfaga inicial de fuegos artificiales al abrir
+    function lanzarRafagaInicial() {
       for (let i = 0; i < 5; i++) {
         setTimeout(() => {
           cohetes.push(new Cohete(ancho * (0.18 + i * 0.16), alto * (0.16 + Math.random() * 0.16)));
@@ -511,8 +464,7 @@
       }
     }
 
-    // Ráfaga inicial al abrir
-    setTimeout(lanzarRafagaBrindis, 400);
+    setTimeout(lanzarRafagaInicial, 400);
 
     // Cohetes periódicos
     setInterval(() => {
@@ -531,16 +483,6 @@
       gatito.timer = setTimeout(() => gatito.classList.remove('activo'), 2200);
     });
 
-    document.getElementById('copas').addEventListener('click', (e) => {
-      e.stopPropagation();
-      lanzarRafagaBrindis();
-    });
-
-    document.getElementById('btnBrindis').addEventListener('click', (e) => {
-      e.stopPropagation();
-      lanzarRafagaBrindis();
-    });
-
     const modal = document.getElementById('modal');
     document.getElementById('btnMensaje').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -550,7 +492,7 @@
     document.getElementById('btnCerrar').addEventListener('click', (e) => {
       e.stopPropagation();
       modal.classList.remove('visible');
-      lanzarRafagaBrindis();
+      lanzarRafagaInicial();
     });
 
     modal.addEventListener('click', (e) => {
