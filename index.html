@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Año Nuevo 2027!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at bottom, #1a1638 0%, #090814 65%, #040308 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      user-select: none;
+    }
+
+    /* Estrellas de fondo */
+    .estrellas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .estrella {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: titilar var(--duracion) infinite alternate ease-in-out;
+    }
+
+    @keyframes titilar {
+      0% { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.95; transform: scale(1.2); }
+    }
+
+    /* Lienzo de fuegos artificiales y confeti dorado */
+    canvas#fuegos {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Encabezado con el año 2027 */
+    .encabezado {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 1rem 0;
+      max-width: 95%;
+    }
+
+    .subtitulo-superior {
+      font-size: clamp(0.95rem, 3.5vw, 1.25rem);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin-bottom: 0.4rem;
+    }
+
+    .titulo-principal {
+      font-size: clamp(2rem, 7.5vw, 3.4rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffd166, #fff3b0, #ff9f1c, #ffd166);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: brilloOro 3s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.45));
+      line-height: 1.15;
+    }
+
+    .anio-grande {
+      font-size: clamp(3.8rem, 15vw, 6.2rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(180deg, #ffffff 10%, #ffd166 55%, #f77f00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(255, 209, 102, 0.55));
+      margin-top: 0.2rem;
+    }
+
+    @keyframes brilloOro {
+      to { background-position: 200% center; }
+    }
+
+    /* Escena central: Gatito celebrando + Copas de brindis */
+    .escena-central {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 0 1rem;
+    }
+
+    .personajes-fila {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    /* Gatito de fiesta */
+    .gatito-fiesta {
+      width: clamp(92px, 24vw, 118px);
+      cursor: pointer;
+      position: relative;
+      animation: saltoFestivo 1.8s infinite ease-in-out;
+      transition: transform 0.2s ease;
+    }
+
+    .gatito-fiesta:active {
+      transform: scale(1.15);
+    }
+
+    @keyframes saltoFestivo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .globo-michi {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: #ffffff;
+      color: #090814;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+
+    .gatito-fiesta.activo .globo-michi {
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Copas haciendo brindis */
+    .copas-brindis {
+      font-size: clamp(2.8rem, 8vw, 3.8rem);
+      cursor: pointer;
+      display: inline-block;
+      animation: brindar 2.2s infinite ease-in-out;
+      filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.5));
+    }
+
+    @keyframes brindar {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.1); }
+    }
+
+    /* Botones de interacción */
+    .controles {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 2.2rem;
+    }
+
+    .botones-fila {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-dorado {
+      background: linear-gradient(135deg, #ffd166 0%, #f77f00 100%);
+      color: #090814;
+      border: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(255, 209, 102, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-dorado:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 24px rgba(255, 209, 102, 0.65);
+    }
+
+    .btn-secundario {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffd166;
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      padding: 0.75rem 1.3rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secundario:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.04);
+    }
+
+    .indicacion {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* Ventana emergente de deseos */
+    .modal-fondo {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 3, 8, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-fondo.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .caja-deseos {
+      background: linear-gradient(145deg, #1d193d, #0f0d24);
+      border: 2px solid #ffd166;
+      border-radius: 22px;
+      padding: 2rem 1.6rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 209, 102, 0.3);
+      transform: scale(0.88);
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-fondo.visible .caja-deseos {
+      transform: scale(1);
+    }
+
+    .caja-deseos h2 {
+      color: #ffd166;
+      font-size: 1.45rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .caja-deseos p {
+      color: #f1f5f9;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="estrellas" id="estrellas"></div>
+  <canvas id="fuegos"></canvas>
+
+  <header class="encabezado">
+    <p class="subtitulo-superior">✨ Mis mejores deseos para ti ✨</p>
+    <h1 class="titulo-principal">¡Feliz Año Nuevo!</h1>
+    <div class="anio-grande">2027</div>
+  </header>
+
+  <main class="escena-central">
+    <div class="personajes-fila">
+      <!-- Gatito celebrando el año nuevo -->
+      <div class="gatito-fiesta" id="gatito" title="Tócame">
+        <span class="globo-michi">¡Feliz 2027! 🥂🐾</span>
+        <svg viewBox="0 0 120 130" width="100%" height="100%">
+          <!-- Cola -->
+          <path d="M 28 105 Q 8 92 16 74" fill="none" stroke="#8c8279" stroke-width="8" stroke-linecap="round"/>
+          <!-- Cuerpo blanco -->
+          <ellipse cx="60" cy="96" rx="30" ry="26" fill="#f8fafc"/>
+          <!-- Mancha gris pardo -->
+          <ellipse cx="44" cy="94" rx="14" ry="16" fill="#9c9186" transform="rotate(-15 44 94)"/>
+          <!-- Corbatín dorado elegante -->
+          <polygon points="48,79 60,84 48,89" fill="#ffd166"/>
+          <polygon points="72,79 60,84 72,89" fill="#ffd166"/>
+          <circle cx="60" cy="84" r="3" fill="#f77f00"/>
+          <!-- Patitas -->
+          <ellipse cx="47" cy="118" rx="9" ry="6" fill="#ffffff"/>
+          <ellipse cx="73" cy="118" rx="9" ry="6" fill="#ffffff"/>
+          <!-- Orejas -->
+          <polygon points="32,52 28,24 52,40" fill="#8c8279"/>
+          <polygon points="88,52 92,24 68,40" fill="#8c8279"/>
+          <polygon points="35,48 32,30 48,41" fill="#f4acb7"/>
+          <polygon points="85,48 88,30 72,41" fill="#f4acb7"/>
+          <!-- Cabeza -->
+          <ellipse cx="60" cy="58" rx="32" ry="26" fill="#8c8279"/>
+          <line x1="53" y1="36" x2="53" y2="44" stroke="#524b45" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="60" y1="35" x2="60" y2="45" stroke="#524b45" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="67" y1="36" x2="67" y2="44" stroke="#524b45" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Hocico blanco -->
+          <path d="M 30 62 Q 46 58 60 49 Q 74 58 90 62 Q 86 83 60 84 Q 34 83 30 62 Z" fill="#f8fafc"/>
+          <!-- Gorrito dorado de año nuevo -->
+          <polygon points="48,34 60,5 72,34" fill="#ffd166"/>
+          <circle cx="60" cy="4" r="4.5" fill="#ffffff"/>
+          <!-- Ojos -->
+          <circle cx="48" cy="56" r="4.5" fill="#1e243b"/>
+          <circle cx="72" cy="56" r="4.5" fill="#1e243b"/>
+          <circle cx="49.5" cy="54.5" r="1.5" fill="#ffffff"/>
+          <circle cx="73.5" cy="54.5" r="1.5" fill="#ffffff"/>
+          <!-- Mejillas y sonrisa -->
+          <ellipse cx="41" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity="0.55"/>
+          <ellipse cx="79" cy="64" rx="5" ry="3" fill="#ff8fa3" opacity="0.55"/>
+          <polygon points="57,63 63,63 60,67" fill="#ff8fa3"/>
+          <path d="M 54 69 Q 57 73 60 68 Q 63 73 66 69" fill="none" stroke="#1e243b" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Copas de brindis interactivas -->
+      <div class="copas-brindis" id="copas" title="¡Salud!">🥂</div>
+    </div>
+  </main>
+
+  <footer class="controles">
+    <div class="botones-fila">
+      <button class="btn-dorado" id="btnBrindis">🥂 ¡Hacer brindis!</button>
+      <button class="btn-secundario" id="btnMensaje">✉️ Leer deseos</button>
+    </div>
+    <p class="indicacion">Toca el cielo para lanzar más fuegos artificiales</p>
+  </footer>
+
+  <!-- Modal con dedicatoria de Año Nuevo -->
+  <div class="modal-fondo" id="modal">
+    <div class="caja-deseos">
+      <h2>¡Por un gran 2027! 🥂✨</h2>
+      <p>
+        Que este nuevo año traiga salud, metas cumplidas, mucha tranquilidad y momentos llenos de alegría. ¡Gracias por compartir otro año más, lo mejor apenas comienza!
+      </p>
+      <button class="btn-dorado" id="btnCerrar">¡Salud por el 2027!</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Estrellas titilando
+    const estrellas = document.getElementById('estrellas');
+    for (let i = 0; i < 65; i++) {
+      const e = document.createElement('div');
+      e.className = 'estrella';
+      const s = Math.random() * 2.5 + 1;
+      e.style.width = `${s}px`;
+      e.style.height = `${s}px`;
+      e.style.left = `${Math.random() * 100}%`;
+      e.style.top = `${Math.random() * 85}%`;
+      e.style.setProperty('--duracion', `${Math.random() * 2 + 1.2}s`);
+      e.style.animationDelay = `${Math.random() * 3}s`;
+      estrellas.appendChild(e);
+    }
+
+    // 2. Canvas de fuegos artificiales limpios (sin manchas)
+    const canvas = document.getElementById('fuegos');
+    const ctx = canvas.getContext('2d');
+    let ancho, alto;
+
+    function ajustarPantalla() {
+      ancho = canvas.width = window.innerWidth;
+      alto = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', ajustarPantalla);
+    ajustarPantalla();
+
+    const colores = ['#ffd166', '#ff9f1c', '#ffffff', '#ff4d6d', '#4cc9f0', '#06d6a0'];
+    let cohetes = [];
+    let particulas = [];
+
+    class Cohete {
+      constructor(xDestino, yDestino) {
+        this.x = ancho / 2 + (Math.random() - 0.5) * (ancho * 0.45);
+        this.y = alto;
+        this.xDestino = xDestino ?? ancho * (0.18 + Math.random() * 0.64);
+        this.yDestino = yDestino ?? alto * (0.12 + Math.random() * 0.32);
+        this.velocidad = 7.5;
+        const angulo = Math.atan2(this.yDestino - this.y, this.xDestino - this.x);
+        this.vx = Math.cos(angulo) * this.velocidad;
+        this.vy = Math.sin(angulo) * this.velocidad;
+        this.color = colores[Math.floor(Math.random() * colores.length)];
+        this.estela = [];
+      }
+
+      actualizar() {
+        this.estela.push({ x: this.x, y: this.y });
+        if (this.estela.length > 8) this.estela.shift();
+
+        this.x += this.vx;
+        this.y += this.vy;
+        const dist = Math.hypot(this.xDestino - this.x, this.yDestino - this.y);
+        if (dist < 12 || this.y <= this.yDestino) {
+          this.explotar();
+          return false;
+        }
+        return true;
+      }
+
+      dibujar() {
+        for (let i = 0; i < this.estela.length; i++) {
+          const p = this.estela[i];
+          const prog = (i + 1) / this.estela.length;
+          ctx.save();
+          ctx.globalAlpha = prog * 0.6;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.4 * prog, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+      }
+
+      explotar() {
+        for (let i = 0; i < 55; i++) {
+          particulas.push(new Particula(this.x, this.y, this.color));
+        }
+      }
+    }
+
+    class Particula {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angulo = Math.random() * Math.PI * 2;
+        const fuerza = Math.random() * 5.2 + 1.5;
+        this.vx = Math.cos(angulo) * fuerza;
+        this.vy = Math.sin(angulo) * fuerza;
+        this.alpha = 1;
+        this.fade = Math.random() * 0.018 + 0.012;
+        this.estela = [];
+      }
+
+      actualizar() {
+        this.estela.push({ x: this.x, y: this.y });
+        if (this.estela.length > 5) this.estela.shift();
+
+        this.vx *= 0.96;
+        this.vy *= 0.96;
+        this.vy += 0.06;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.fade;
+        return this.alpha > 0;
+      }
+
+      dibujar() {
+        if (this.estela.length > 1) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.alpha * 0.5);
+          ctx.strokeStyle = this.color;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(this.estela[0].x, this.estela[0].y);
+          for (let i = 1; i < this.estela.length; i++) {
+            ctx.lineTo(this.estela[i].x, this.estela[i].y);
+          }
+          ctx.lineTo(this.x, this.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // Ráfaga de celebración (¡Hacer brindis!)
+    function lanzarRafagaBrindis() {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          cohetes.push(new Cohete(ancho * (0.18 + i * 0.16), alto * (0.16 + Math.random() * 0.16)));
+        }, i * 180);
+      }
+    }
+
+    // Ráfaga inicial al abrir
+    setTimeout(lanzarRafagaBrindis, 400);
+
+    // Cohetes periódicos
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        cohetes.push(new Cohete());
+      }
+    }, 1700);
+
+    // 3. Interacciones
+    const gatito = document.getElementById('gatito');
+    gatito.addEventListener('click', (e) => {
+      e.stopPropagation();
+      gatito.classList.add('activo');
+      cohetes.push(new Cohete(ancho / 2, alto * 0.2));
+      clearTimeout(gatito.timer);
+      gatito.timer = setTimeout(() => gatito.classList.remove('activo'), 2200);
+    });
+
+    document.getElementById('copas').addEventListener('click', (e) => {
+      e.stopPropagation();
+      lanzarRafagaBrindis();
+    });
+
+    document.getElementById('btnBrindis').addEventListener('click', (e) => {
+      e.stopPropagation();
+      lanzarRafagaBrindis();
+    });
+
+    const modal = document.getElementById('modal');
+    document.getElementById('btnMensaje').addEventListener('click', (e) => {
+      e.stopPropagation();
+      modal.classList.add('visible');
+    });
+
+    document.getElementById('btnCerrar').addEventListener('click', (e) => {
+      e.stopPropagation();
+      modal.classList.remove('visible');
+      lanzarRafagaBrindis();
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('visible');
+    });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (modal.classList.contains('visible')) return;
+      cohetes.push(new Cohete(e.clientX, e.clientY));
+    });
+
+    function animar() {
+      ctx.clearRect(0, 0, ancho, alto);
+
+      cohetes = cohetes.filter((c) => {
+        c.dibujar();
+        return c.actualizar();
+      });
+
+      particulas = particulas.filter((p) => {
+        p.dibujar();
+        return p.actualizar();
+      });
+
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+  </script>
+</body>
+</html>
